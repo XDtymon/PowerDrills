@@ -1,0 +1,211 @@
+# =====================================================================
+# English language file
+# Every message supports MiniMessage tags and the <prefix> placeholder.
+# =====================================================================
+
+prefix: "<gold>PowerDrills <yellow>»"
+
+plugin:
+  reload: "<prefix> <gold>Plugin <green>has been successfully reloaded!"
+  abort: "<prefix> <red>Plugin had <dark_red><b>crashed</b>"
+  # Placeholders: <count>
+  upgrades-loaded: "<prefix> <gray>Loaded <white><count></white> upgrade(s)."
+
+player:
+  only: "<prefix> <red>Only players can open the table!"
+  # Placeholders: <player>
+  offline: "<prefix> <red>Player <white><player></white> is offline!"
+
+table:
+  title: "<dark_gray>Upgrade Table"
+  insert-name: "<yellow>Place a tool or weapon here"
+  insert-lore:
+    - "<gray>Pickaxes, axes, swords, armor..."
+    - "<gray>Then pick an upgrade on the right."
+  no-upgrades-name: "<red>No upgrades available"
+  no-upgrades-lore:
+    - "<gray>This item cannot be upgraded here."
+  empty-name: "<gray>Waiting for an item..."
+  prev-page: "<yellow>« Previous page"
+  next-page: "<yellow>Next page »"
+  # Chat message, when an unsupported item is put into the slot
+  invalid-item: "<prefix> <red>This item cannot be upgraded in the table!"
+  applied: "<prefix> <green>This block is now an Upgrade Table!"
+  already: "<prefix> <red>This block already is an Upgrade Table!"
+  removed: "<prefix> <gold>This block is no longer an Upgrade Table."
+  not-found: "<prefix> <red>This block is not an Upgrade Table!"
+  no-target: "<prefix> <red>Look at a block first!"
+  slot-locked-name: "<dark_gray>Locked"
+  slot-locked-lore:
+    - "<gray>Put a drill in the table to unlock."
+  place-denied: "<red>This item cannot be placed!"
+
+upgrade:
+  # Placeholders: <level>
+  current: "<gray>Current level: <white><level>"
+  # Placeholders: <level>
+  next: "<gray>Next level: <green><level>"
+  # Placeholders: <amount>, <item>
+  cost-item: "<gray>Cost: <green><amount>x <item>"
+  # Placeholders: <amount>, <item>
+  cost-item-missing: "<gray>Cost: <red><amount>x <item>"
+  # Placeholders: <amount>
+  cost-xp: "<gray>Cost: <green><amount> XP levels"
+  # Placeholders: <amount>
+  cost-xp-missing: "<gray>Cost: <red><amount> XP levels"
+  click: "<yellow>Click to upgrade!"
+  # Placeholders: <amount>
+  value: "<gray>Value: <gold>+<amount>"
+  # Placeholders: <amount>
+  cost-money: "<gray>Cost: <green><amount>"
+  # Placeholders: <amount>
+  cost-money-missing: "<gray>Cost: <red><amount>"
+  economy-unavailable: "<red>Money is unavailable [Vault]!"
+  max: "<green>Maximum level reached!"
+  conflict: "<red>Conflicts with an existing enchantment!"
+  no-permission: "<red>You do not have access to this upgrade!"
+
+result:
+  # Placeholders: <name>, <level>
+  success: "<prefix> <green>Upgraded <name> <green>to level <white><level></white>!"
+
+  not-enough-items: "<prefix> <red>You do not have enough items for this upgrade!"
+  not-enough-xp: "<prefix> <red>You do not have enough XP levels for this upgrade!"
+  max-level: "<prefix> <red>This upgrade is already at its maximum level!"
+  conflict: "<prefix> <red>This upgrade conflicts with an enchantment on your item!"
+  no-permission: "<prefix> <red>You do not have access to this upgrade!"
+  no-tool: "<prefix> <red>Place an item in the table first!"
+  not-enough-money: "<prefix> <red>You do not have enough money for this upgrade!"
+  economy-unavailable: "<prefix> <red>This upgrade costs money, but the economy is unavailable!"
+
+parsing:
+  upgrade:
+    # Placeholders: <enchantment>, <id>
+    invalid-enchantment: "<prefix> <red>Enchantment <white>'<enchantment>'</white> in upgrade <white><id></white> does not exist! Upgrade skipped."
+    # Placeholders: <type>, <id>, <types>
+    invalid-type: "<prefix> <red>Tool type <white>'<type>'</white> in upgrade <white><id></white> is invalid; <gray>Available types: <types>"
+    # Placeholders: <material>, <id>
+    invalid-material: "<prefix> <red>Material <white>'<material>'</white> in upgrade <white><id></white> is not a valid material! Upgrade skipped."
+    # Placeholders: <level>, <id>
+    invalid-max-level: "<prefix> <red>Max level <white>'<level>'</white> in upgrade <white><id></white> is invalid! <dark_gray>[1-255]"
+    # Placeholders: <id>
+    no-types: "<prefix> <red>Upgrade <white><id></white> has no valid <gold>applies-to</gold> types! Upgrade skipped."
+    # Placeholders: <levels>, <id>
+    invalid-levels: "<prefix> <red>Levels <white>'<levels>'</white> in upgrade <white><id></white> are invalid! <dark_gray>[ex. 5, 0-9, 10+]"
+  # Placeholders: <id>, <reason>
+  drill:
+    invalid: "<prefix> <red>Drill <white><id></white> skipped: <reason>"
+  fuel:
+    invalid: "<prefix> <red>Fuel <white><id></white> skipped: <reason>"
+  drill-upgrade:
+    invalid: "<prefix> <red>Drill upgrade <white><id></white> skipped: <reason>"
+  toughness:
+    # Placeholders: <where>, <reason>
+    invalid: "<prefix> <red>Toughness <white><where></white>: <reason>"
+
+command:
+  disabled: "<prefix> <red>This command is disabled, use an Upgrade Table block!"
+  no-permission: "<prefix> <red>You do not have permission to do that!"
+  # Placeholders: <upgrades>, <tables>
+  status: "<prefix> <gray>Upgrades: <white><upgrades> <dark_gray>|</dark_gray> <gray>Tables: <white><tables>"
+  # Placeholders: <drill>, <player>
+  give-drill: "<prefix> <green>Gave <white><drill></white> to <white><player></white>."
+  # Placeholders: <amount>, <fuel>, <player>
+  give-fuel: "<prefix> <green>Gave <white><amount>x <fuel></white> to <white><player></white>."
+  give-unknown: "<prefix> <red>There is no drill / fuel with this id!"
+  # Placeholders: <amount>, <upgrade>, <player>
+  give-drill-upgrade: "<prefix> <green>Gave <white><amount>x <upgrade></white> to <white><player></white>."
+
+vault:
+  # Placeholders: <economy>
+  connected: "<prefix> <green>Vault connected <dark_gray>[<white><economy></white>]"
+  missing: "<prefix> <red><b>Warning!</b> <gold>Vault</gold> is missing! Upgrades which cost money cannot be bought."
+  no-economy: "<prefix> <red><b>Warning!</b> <gold>Vault</gold> is installed, but there is no economy plugin! Upgrades which cost money cannot be bought."
+  disabled: "<prefix> <yellow>Vault integration is disabled in config.yml! Upgrades which cost money cannot be bought."
+
+drill:
+  no-fuel: "<red>Out of fuel! Refuel the drill at an Upgrade Table."
+  # Placeholders: <amount>, <fuel>, <tank>
+  fuel-added: "<prefix> <green>Refueled <white>+<amount></white> <dark_gray>[<white><fuel></white>/<white><tank></white>]"
+  fuel-rejected: "<prefix> <red>Only fuel accepted by the drill can go there, and only when a drill is in the table!"
+  tank-full: "<prefix> <red>The tank is full!"
+  refuel-name: "<gold>Refuel slot"
+  refuel-lore:
+    - "<gray>Put drill fuel here,"
+    - "<gray>when a drill is in the table."
+  # Placeholders: <size>, <mode>
+  effect-area: "<gray>Mines <white><size></white> <dark_gray>[<mode><dark_gray>]"
+  # Placeholders: <percent>
+  effect-speed: "<gray>Mining speed: <green>+<percent>%"
+  # Placeholders: <bonus>
+  effect-tank: "<gray>Tank: <green>+<bonus>"
+  effect-stattrak: "<gray>Counts the blocks you mine"
+  mode-once: "<green>fuel once"
+  mode-per-block: "<gold>fuel per block"
+  upgrade-slot-name: "<aqua>Upgrade slot"
+  upgrade-slot-lore:
+    - "<gray>Put a drill upgrade here."
+  upgrade-rejected: "<prefix> <red>This drill does not accept that item - only drill upgrades allowed for it fit here!"
+  upgrade-duplicate: "<prefix> <red>The drill already has an upgrade of this type!"
+  # Placeholders: <slots>
+  upgrade-slot-locked: "<prefix> <red>This slot is locked, the drill has only <white><slots></white> upgrade slot(s)!"
+  upgrade-not-removable: "<prefix> <red>This upgrade is permanent and cannot be removed from the drill!"
+  # Placeholders: <name>
+  upgrade-permanent-lore: "<red>Permanent - it cannot be removed!"
+
+data:
+  name: "<gold>Item data"
+  # Placeholders: <value>
+  value: "<gray>Value: <gold><value>"
+  # Placeholders: <count>
+  upgrades: "<gray>Upgrades made: <white><count>"
+  # Placeholders: <fuel>, <tank>
+  fuel: "<gray>Fuel: <gold><fuel><dark_gray>/<yellow><tank>"
+  # Placeholders: <used>, <slots>
+  slots: "<gray>Upgrade slots: <white><used><dark_gray>/<white><slots>"
+  # Placeholders: <blocks>
+  blocks: "<gray>Blocks mined: <gold><blocks>"
+  # Placeholders: <owner>
+  owner: "<gray>Creator: <white><owner>"
+  # Placeholders: <toughness>
+  toughness: "<gray>Breakable toughness: <white><toughness>"
+
+toughness:
+  # The first line of a tool's lore. Placeholders: <value>
+  lore: "<gray>Breakable Toughness: <white><value>"
+  # Shown above the hotbar. Placeholders: <needed>, <has>
+  too-tough: "<red>This block is too tough for your tool! <gray>[needs <white><needed></white>, tool breaks <white><has></white>]"
+  # Placeholders: <block>, <toughness>
+  added: "<prefix> <green><white><block></white> now has toughness <white><toughness></white>."
+  # Placeholders: <block>
+  removed: "<prefix> <gold>Removed the custom toughness of <white><block></white>."
+  not-set: "<prefix> <red><white><block></white> has no custom toughness!"
+  in-config: "<prefix> <red>The toughness of <white><block></white> is set in config.yml - change it there, or add the block with a new value."
+  invalid-block: "<prefix> <red><white><block></white> is not a block!"
+  list-empty: "<prefix> <gray>No block has a custom toughness yet."
+  list-title: "<dark_gray>Block toughness"
+  # Placeholders: <toughness>
+  list-level: "<gray>Toughness: <white><toughness>"
+  # Placeholders: <speed>
+  list-speed: "<gray>Mining speed: <white>x<speed>"
+  list-source-config: "<dark_gray>Set in config.yml"
+  list-source-command: "<dark_gray>Added with a command"
+  list-remove: "<yellow>Click to remove"
+
+confirm:
+  title: "<dark_red>Permanent upgrade"
+  info-name: "<red><b>Warning! This is permanent!"
+  # Placeholders: <name>
+  info-lore:
+    - "<gray>You are installing <name><gray>."
+    - "<red>Once installed, it can never be"
+    - "<red>removed from the drill."
+    - ""
+    - "<gray>Do you want to continue?"
+  yes-name: "<green><b>Confirm"
+  yes-lore:
+    - "<gray>Install the upgrade for good."
+  no-name: "<red><b>Cancel"
+  no-lore:
+    - "<gray>Go back, nothing is changed."
+  item-missing: "<prefix> <red>The upgrade item is no longer in your inventory!"

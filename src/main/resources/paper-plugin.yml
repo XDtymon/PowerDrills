@@ -1,0 +1,108 @@
+# Plugin name
+name: PowerDrills
+
+# Description
+description: $description
+
+# Prefix
+prefix: PowerDrills
+
+# Version
+version: '${version}'
+
+# Plugin's classes
+
+## MAIN
+main: dev.pewienkot.powerDrills.PowerDrills
+
+# Dependencies
+dependencies:
+
+  server:
+
+    # Vault is optional - needed only for upgrades which cost money
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+# Plugin's Minecraft Version
+api-version: '26.3'
+
+# Load Type
+load: POSTWORLD
+
+# Authors
+authors:
+  - PewienKot_ [coding]
+
+# Website
+website: None
+
+# Permissions
+permissions:
+
+  ## ======================================================= ADMIN
+
+  upgradeTable.admin:
+    default: op
+    children:
+      - upgradeTable.reload
+      - upgradeTable.apply
+      - upgradeTable.give
+      - upgradeTable.toughness
+      - upgradeTable.toughness.list
+      - upgradeTable.open-others
+      - upgradeTable.command
+      - upgradeTable.use
+
+  ## -------- MAIN
+
+  # Reloading the plugin and checking its status
+  upgradeTable.reload:
+    default: false
+    description: Reloading the plugin and checking its status
+
+  # Converting blocks to Upgrade Tables [/upgradetable apply | remove]
+  upgradeTable.apply:
+    default: false
+    description: Converting blocks to Upgrade Tables [/upgradetable apply | remove]
+
+  # Giving items [/upgradetable give]
+  upgradeTable.give:
+    default: false
+    description: Giving items [/upgradetable give]
+
+  # Adding / removing the toughness of blocks [/upgradetable toughness-manager add | remove]
+  upgradeTable.toughness:
+    default: false
+    description: Adding / removing the toughness of blocks [/upgradetable toughness-manager add | remove]
+
+  # Viewing the list of toughnesses [/upgradetable toughness-manager list, ex. /wytrzymalosci]
+  upgradeTable.toughness.list:
+    default: true
+    description: Viewing the list of toughnesses [/upgradetable toughness-manager list, ex. /wytrzymalosci]
+
+  # Opening the table for other players [/upgradetable open <player>]
+  upgradeTable.open-others:
+    default: false
+    description: Opening the table for other players [/upgradetable open <player>]
+
+  ## -------- OTHER
+
+  # Ignoring the block toughness
+  upgradeTable.toughness.bypass:
+    default: false
+    description: Ignoring the block toughness
+
+  ## ======================================================= PLAYER
+
+  # Opening the table with /upgradetable [can be disabled in config.yml]
+  upgradeTable.command:
+    default: true
+    description: Opening the table with /upgradetable [can be disabled in config.yml]
+
+  # Using Upgrade Table blocks
+  upgradeTable.use:
+    default: true
+    description: Using Upgrade Table blocks

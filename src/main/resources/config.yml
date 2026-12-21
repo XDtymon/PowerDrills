@@ -1,0 +1,563 @@
+#
+#    /$$$$$$$                                             /$$$$$$$            /$$ /$$ /$$
+#   | $$__  $$                                           | $$__  $$          |__/| $$| $$
+#   | $$  \ $$ /$$$$$$  /$$  /$$  /$$  /$$$$$$   /$$$$$$ | $$  \ $$  /$$$$$$  /$$| $$| $$  /$$$$$$$
+#   | $$$$$$$//$$__  $$| $$ | $$ | $$ /$$__  $$ /$$__  $$| $$  | $$ /$$__  $$| $$| $$| $$ /$$_____/
+#   | $$____/| $$  \ $$| $$ | $$ | $$| $$$$$$$$| $$  \__/| $$  | $$| $$  \__/| $$| $$| $$|  $$$$$$
+#   | $$     | $$  | $$| $$ | $$ | $$| $$_____/| $$      | $$  | $$| $$      | $$| $$| $$ \____  $$
+#   | $$     |  $$$$$$/|  $$$$$/$$$$/|  $$$$$$$| $$      | $$$$$$$/| $$      | $$| $$| $$ /$$$$$$$/
+#   __/      \______/  \_____/\___/  \_______/|__/      |_______/ |__/      |__/|__/|__/|_______/
+#
+# Version: 0.3.1v
+# Authors:
+# - PewienKot_ [code]
+# - Claude [code]
+
+#
+# ============================================= GENERAL
+#
+
+# Language of the plugin
+# Available languages: en, pl
+language: en
+
+# Prints extra information to the console
+debug: false
+
+#
+# TABLE
+#
+# Tables are NOT every block of a type - look at a block and use /upgradetable apply to make it a table
+# [/upgradetable remove or destroying the block turns it back].
+# Table blocks are saved in tables.yml
+#
+
+table:
+
+  # Sneaking players holding an item can still place blocks against the table
+  sneak-bypass: true
+
+  # Creative players do not pay for upgrades
+  free-in-creative: true
+
+  # Material of the filler panes in the menu
+  background: BLACK_STAINED_GLASS_PANE
+
+#
+# ============================================= COMMAND
+#
+
+command:
+
+  # Name of the main command, without the slash. Changing the names needs a server restart
+  name: powerdrills
+
+  # Other names of the main command, they do exactly the same,
+  # ex. [ ut, ulepszenia ] makes /ulepszenia work like /upgradetable
+  aliases:
+    - drills
+    - pick-upgrade
+
+  # /upgradetable [and /upgradetable open] opens the table from anywhere
+  # false = it is disabled, the table can be opened only by clicking an applied block
+  # [apply, remove, status and reload keep working]
+  enabled: true
+
+#
+# ============================================= TOUGHNESS
+#
+
+# Every block, that has not been marked, has toughness 1.
+# A tool breaks only blocks which are not tougher than its "Breakable Toughness".
+# A tool without any value breaks toughness 1, it is shown as the first line of its lore.
+# Blocks get a toughness in the "toughnesses" section below, or with /upgradetable toughness-manager add
+# [those are saved in toughness.yml and win over this file]. Players with upgradeTable.toughness.bypass
+# and players in Creative ignore the toughness.
+#
+
+toughness:
+
+  enabled: true
+  #TODO: REMOVE THIS
+  # "Breakable Toughness: X" as the first line of the lore of tools [upgraded, drills, or put into the table]
+  lore: true
+
+  # Extra commands, which open the list of blocks with a custom toughness
+  # [same as /upgradetable toughness-manager list], ex. [ wytrzymalosci ]. Needs a restart
+  list-aliases: [ wytrzymalosci ]
+
+  # Toughness of tools, by material. The ones which are not here break toughness 1.
+  # Drills have their own "toughness" option, see "drills" below
+  tools:
+    STONE_PICKAXE: 1
+    IRON_PICKAXE: 2
+    DIAMOND_PICKAXE: 3
+    NETHERITE_PICKAXE: 4
+
+#
+# ============================================= BLOCK TOUGHNESSES
+#
+
+# <toughness>:  a natural number [1, 2, 3...]
+#   blocks:     blocks with this toughness
+#   speed:      mining speed multiplier of these blocks [optional, default 1.0, 0.8 = 20% slower]
+#
+# A block with a toughness higher than the tool is never broken. The speed is used for every tool.
+# Toughness levels added with a command, which are not listed here, have the speed 1.0
+#
+
+toughnesses:
+
+  2:
+    blocks:
+      - CRIMSON_STEM
+      - WARPED_STEM
+    speed: 0.9
+
+  3:
+    blocks:
+      - OBSIDIAN
+    speed: 0.8
+
+#
+# ============================================= VAULT
+#
+# Vault is optional, it is only needed for upgrades which cost money [the "money" option of a cost]
+#
+
+vault:
+
+  # Use the money from Vault
+  enabled: true
+
+  # Admins get a warning on join, when an upgrade costs money but Vault does not work
+  warn-admins: true
+
+#
+# ============================================= ITEM LORE
+#
+# Lore added to an upgraded item. It is replaced on every upgrade [lines of other plugins stay untouched].
+#
+# Placeholders [UPGRADE = id of an upgrade from below, ex. efficiency]:
+#   <value>            value of the whole item
+#   <upgrade_count>    how many upgrades were bought for the item
+#   <level_UPGRADE>    level of the upgrade           <max_UPGRADE>   max level of the upgrade
+#   <value_UPGRADE>    value given by the upgrade
+#   <upgrade_UPGRADE>  ready line of the upgrade [see upgrade-line], ex. " - Efficiency: 5"
+#                      A line with it is skipped when the item does not have that upgrade
+#   <upgrades>         alone in a line: one <upgrade_UPGRADE> line for every upgrade of the item
+#
+
+item-lore:
+
+  enabled: true
+
+  lines:
+    - "&#B7B31D⛏  &#85AE5Bᴛ&#74AD6Fᴏ&#64AB84ᴜ&#53AA98ɢ&#43A8ADʜ&#32A7C1ɴ&#21A5D6ᴇ&#11A4EAѕ&#00A2FFѕ: <reset><white><toughness_value>"
+    - "&#0415FF⚡ &#1856C4ᴠ&#2277A7ᴀ&#2B988Aʟ&#35B86Cᴜ&#3FD94Fᴇ: <reset><white><b><value></b>"
+    - ""
+    - "<gray>ᴜᴘɢʀᴀᴅᴇѕ:"
+    - "<upgrades>"
+
+  # Format of one upgrade line, available placxeholders:
+  # <name> - Name of the Upgrade
+  # <level> - Tool's level of certain Upgrade
+  # <max> - Maximal level of certain Upgrade
+  # <value> - ... TODO: describe here
+  upgrade-line: " <dark_gray>• <name><gray>: <white><level>"
+
+#
+# ============================================= UPGRADES
+#
+# Every entry is one aspect of a tool / weapon that can be raised in the table.
+#
+# <id>:
+#   enchantment:  Enchantment key, ex. efficiency or minecraft:sharpness
+#   name:         MiniMessage name displayed in the menu
+#   icon:         Material of the button
+#   applies-to:   Tool types, available: PICKAXE, AXE, SHOVEL, HOE, SWORD, SPEAR, BOW, CROSSBOW,
+#                 TRIDENT, MACE, FISHING_ROD, SHEARS, SHIELD, ELYTRA, HELMET, CHESTPLATE, LEGGINGS,
+#                 BOOTS, ARMOR [all armor], WEAPON [sword, axe, spear, mace, trident, bow, crossbow],
+#                 TOOL [pickaxe, axe, shovel, hoe], ANY
+#   max-level:    Highest level reachable in the table [can exceed the vanilla maximum]
+#   ignore-conflicts: true = allow enchantments that normally exclude each other [optional, default false]
+#   permission:   Permission needed to use this upgrade [optional]
+#
+#   value:        How much "value" [score of how good the item is] the upgrade gives. Either:
+#                   value: 5                 -> +5 for every level of the upgrade
+#                 or tiers:
+#                   value:
+#                     default: 1             -> for levels without a tier [optional]
+#                     early:                 -> any name
+#                       levels: 0-4
+#                       value: 2
+#
+#   cost:         Price of the upgrade. Every sub-section is one tier [any name] used for a range of levels.
+#                 A level without a tier is free.
+#                   levels:  CURRENT level of the item [0 = not upgraded yet], ex. 5, 0-9 or 10+
+#                            0-9 is used for the 10 upgrades from level 0 to level 10
+#                   items:   items to pay [all are needed], every one is a sub-section [any name]:
+#                              material:     any item material
+#                              amount:       amount for the first level of the tier [default 1]
+#                              per-level:    amount added for every next level of the tier [default 0]
+#                              name:         [optional] the item has to have this name [MiniMessage, colors ignored]
+#                              lore:         [optional] list of lines the item has to have in its lore
+#                              enchantments: [optional] enchantments the item has to have, ex. unbreaking: 1
+#                            An item with only "material" accepts ONLY items without a name, lore and enchantments.
+#                   xp:      XP levels to pay, a number or "base" + "per-level"
+#                   money:   money to pay [needs Vault], a number or "base" + "per-level"
+#
+
+upgrades:
+
+  # Diamonds for levels 0-9, a netherite ingot at level 10 and diamonds again for 11-19
+  efficiency:
+    enchantment: efficiency
+    name: "<yellow>⛏ &#E9C80Dᴇ&#E6C30Fꜰ&#E3BE11ꜰ&#E1B914ɪ&#DEB416ᴄ&#DBAE18ɪ&#D8A91Aᴇ&#D6A41Dɴ&#D39F1Fᴄ&#D09A21ʏ"
+    icon: DIAMOND_PICKAXE
+    applies-to: [ PICKAXE, AXE, SHOVEL ]
+    max-level: 20
+    value: 5
+    cost:
+      early:
+        levels: 0-9
+        items:
+          diamonds:
+            material: DIAMOND
+            amount: 2
+            per-level: 1
+        xp:
+          base: 3
+          per-level: 1
+      milestone:
+        levels: 10
+        items:
+          ingot:
+            material: NETHERITE_INGOT
+            amount: 1
+        xp: 40
+      late:
+        levels: 11-19
+        items:
+          diamonds:
+            material: DIAMOND
+            amount: 12
+            per-level: 2
+        xp:
+          base: 20
+          per-level: 2
+
+  # A special item [enchanted, named Lapis Lazuli with lore] and money from Vault
+  fortune:
+    enchantment: fortune
+    name: "<green>⛀ &#0CDD2Cꜰ&#15C827ᴏ&#1DB223ʀ&#269D1Eᴛ&#2F8819ᴜ&#377215ɴ&#405D10ᴇ"
+    icon: EMERALD
+    applies-to: [ PICKAXE ]
+    max-level: 5
+    value:
+      default: 8
+      last:
+        levels: 4+
+        value: 20
+    cost:
+      all:
+        levels: 0+
+        items:
+          blessed-lapis:
+            material: LAPIS_LAZULI
+            name: "<aqua>Blessed Lapis"
+            lore:
+              - "<gray>Used in the Upgrade Table"
+            enchantments:
+              unbreaking: 1
+            amount: 2
+            per-level: 1
+        money:
+          base: 250
+          per-level: 150
+
+  unbreaking:
+    enchantment: unbreaking
+    name: "<blue>⚗ &#0C34DDᴜ&#0B3AE1ɴ&#0941E5ʙ&#0847E8ʀ&#074EECᴇ&#0554F0ᴀ&#045BF4ᴋ&#0361F7ɪ&#0168FBɴ&#006EFFɢ"
+    icon: OBSIDIAN
+    applies-to: [ TOOL, WEAPON ]
+    max-level: 6
+    value: 3
+    cost:
+      all:
+        levels: 0+
+        items:
+          lapis:
+            material: LAPIS_LAZULI
+            amount: 8
+            per-level: 4
+        xp:
+          base: 2
+          per-level: 2
+
+  sharpness:
+    enchantment: sharpness
+    name: "<red>⚔ &#E92921ѕ&#E32B2Aʜ&#DC2E33ᴀ&#D6303Cʀ&#CF3245ᴘ&#C9344Dɴ&#C23756ᴇ&#BC395Fѕ&#B53B68ѕ"
+    icon: DIAMOND_SWORD
+    applies-to: [ SWORD, AXE ]
+    max-level: 8
+    value: 6
+    cost:
+      all:
+        levels: 0+
+        items:
+          diamonds:
+            material: DIAMOND
+            amount: 2
+            per-level: 2
+        xp:
+          base: 4
+          per-level: 2
+
+  mending:
+    enchantment: mending
+    name: "<light_purple>❖ &#8F1DB7ᴍ&#9518C3ᴇ&#9B13CFɴ&#A10FDBᴅ&#A70AE7ɪ&#AD05F3ɴ&#B300FFɢ"
+    icon: EXPERIENCE_BOTTLE
+    applies-to: [ ANY ]
+    max-level: 1
+    value: 10
+    cost:
+      all:
+        levels: 0+
+        items:
+          star:
+            material: NETHER_STAR
+            amount: 1
+        xp: 30
+
+#
+# ============================================= ITEMS - material, heads and models
+#
+# Every "material" option below [of fuels, drills, drill upgrades and of the items of a cost] accepts:
+#   - a material, ex. DIAMOND_PICKAXE
+#   - a head texture in Base64 [the "Value" from minecraft-heads.com], ex. head:eyJ0ZXh0dXJlcyI6...
+#     [the "head:" prefix is optional]. A link to a skin also works: http://textures.minecraft.net/texture/...
+# "icon" of the upgrades accepts the same.
+# Items created by the plugin [fuels, drills, drill upgrades] can never be placed as blocks, even a head.
+# They can also have:
+#   custom-model-data: 1234          [a number]
+#   model: "namespace:key"           [a new item model, from a resource pack]
+#
+
+#
+# --------------------------------------------- DRILL LORE
+#
+# Lore of drills. It is rebuilt on every change [lines of other plugins stay untouched].
+# Default order: enchantments, upgrades, fuel, the creator.
+# The default tooltip of enchantments and attributes [ex. attack speed] is hidden, the lore replaces it.
+#
+# Alone in a line:
+#   <enchants>        one enchant-line for every enchantment of the drill
+#   <drill_upgrades>  one upgrade-line for every upgrade slot of the drill [an empty slot = empty-slot-line]
+# Placeholders:
+#   <fuel> <tank> <slots> <slots_used> <owner> <drill_name> <value>
+#   <blocks>          blocks mined [a line with it is hidden until the StatTrak upgrade is installed]
+#
+
+drill-lore:
+
+  lines:
+    - "&#B7B31D⛏  &#85AE5Bᴛ&#74AD6Fᴏ&#64AB84ᴜ&#53AA98ɢ&#43A8ADʜ&#32A7C1ɴ&#21A5D6ᴇ&#11A4EAѕ&#00A2FFѕ: <reset><white><toughness_value>"
+    - "&#0415FF⚡ &#1856C4ᴠ&#2277A7ᴀ&#2B988Aʟ&#35B86Cᴜ&#3FD94Fᴇ: <reset><white><b><value></b>"
+    - ""
+    - "<gray>ᴇɴᴄʜᴀɴᴛᴍᴇɴᴛѕ<dark_gray>:"
+    - "<enchants>"
+    - "<gray>ᴜᴘɢʀᴀᴅᴇѕ<dark_gray>:"
+    - "<drill_upgrades>"
+    - ""
+    - "<gray>ꜰᴜᴇʟ: <gold><fuel><dark_gray>/<yellow><tank>"
+    - "<gray>Creator: <white><owner>"
+    - "<gray>Blocks mined: <gold><blocks>" # TODO: stattrak powinien być dodawany nakońcu, albo lepiej jako <stattrak_line> i w przypadku jego braku linia jest pomijana
+
+  # Available: <name> <level>
+  enchant-line: " <dark_gray>• <name><gray>: <white><level>"
+
+  # Available: <name>
+  upgrade-line: " <dark_gray>• <name>"
+
+  empty-slot-line: " <dark_gray>- [<gray>Empty slot</gray>]"
+
+#
+# ============================================= FUELS
+#
+# Custom items, which fill the tank of a drill [put them into the refuel slot of the table].
+# Get them with /upgradetable give fuel <id> [amount] [player]
+#
+# <id>:
+#   material:  Material or head, see ITEMS above
+#   name:      MiniMessage name
+#   lore:      MiniMessage lines, <fuel> = how much fuel is in one item
+#   units:     Fuel in one item
+#   glow:      Enchantment glint [optional, default true]
+#   custom-model-data, model: see ITEMS above [optional]
+#
+
+fuels:
+
+  crude-oil:
+    material: head:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNlMDRiNDFkMTllYzc5MjdmOTgyYTYzYTk0YTNkNzlmNzhlY2VjMzMzNjMwNTFmZGUwODMxYmZhYmRiZCJ9fX0=
+    name: "<gray>ᴄʀᴜᴅᴇ ᴏɪʟ"
+    lore:
+      - "<dark_gray>Contains <white><fuel><yellow>⚡</white> fuel"
+    units: 500
+    glow: false
+
+  gasoline:
+    # Example of a head, replace the value with a head of your choice
+    material: head:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTg0ZGRjYTc2NjcyNWI4Yjk3NDEzZjI1OWMzZjc2NjgwNzBmNmFlNTU0ODNhOTBjOGU1NTI1Mzk0ZjljMDk5In19fQ=
+    name: "&#FFDA04ɢ&#FDCE0Aᴀ&#FBC210ѕ&#F9B616ᴏ&#F7A91Cʟ&#F59D22ɪ&#F39128ɴ&#F1852Eᴇ"
+    lore:
+      - "<dark_gray>Contains <white><fuel><yellow>⚡</white> fuel"
+    units: 3000
+    glow: false
+
+#
+# ============================================= DRILL UPGRADES
+#
+# Upgrades of drills are ITEMS. The player puts them into the upgrade slots of a drill, which appear in the table
+# when a drill is inserted. Get them with /upgradetable give drillupgrade <id> [amount] [player].
+# Upgrades do not belong to a drill - each drill chooses the ones it accepts with its upgrade-whitelist /
+# upgrade-blacklist. A drill uses only one upgrade of every type, every upgrade takes one slot.
+#
+# <id>:
+#   type:       area | speed | tank | stattrak
+#   material:   Material or head, see ITEMS above
+#   name:       MiniMessage name
+#   lore:       MiniMessage lines [the effect is added below them automatically]
+#   removable:  false = once installed, it can never be taken out of the drill, the player is warned and has to
+#               confirm putting it in [optional, default true, default false for stattrak]
+#   custom-model-data, model: see ITEMS above [optional]
+# Effect of the type:
+#   area:      size [WIDTHxHEIGHTxDEPTH, ex. 3x3x1 = a flat 3x3, 3x3x3 = a cube, the depth goes into the block]
+#              fuel-mode [ONCE = fuel for the whole action, PER_BLOCK = fuel for every broken block]
+#   speed:     break-speed [0.5 = +50% faster mining]
+#   tank:      bonus [added to the size of the tank]
+#   stattrak:  no options, counts the mined blocks since it was installed
+#
+
+drill-upgrades:
+
+  area-1:
+    type: area
+    material: AMETHYST_SHARD
+    name: "<gradient:#29CB3A:#2E92F1>ᴀʀᴇᴀ ᴍᴏᴅᴜʟᴇ</gradient> <yellow>ɪ"
+    lore:
+      - "<white>Mines a wider tunnel <dark_gray>[<gray>3x3x1</gray>]"
+    size: "3x3x1"
+    fuel-mode: ONCE
+
+  area-2:
+    type: area
+    material: ECHO_SHARD
+    name: "<gradient:#29CB3A:#2E92F1>ᴀʀᴇᴀ ᴍᴏᴅᴜʟᴇ</gradient> <yellow>ɪɪ"
+    lore:
+      - "<white>Mines a whole cube <dark_gray>[<gray>3x3x3</gray>]"
+    size: "3x3x3"
+    fuel-mode: PER_BLOCK
+
+  overclock-1:
+    type: speed
+    material: SUGAR
+    name: "<gradient:#FF7C00:#FF3400>ᴏᴠᴇʀᴄʟᴏᴄᴋ</gradient> <yellow>ɪ"
+    lore:
+    - "<white>Mines <yellow>25%</yellow> faster"
+    break-speed: 0.25
+
+  overclock-2:
+    type: speed
+    material: GLOWSTONE_DUST
+    name: "<gradient:#FF7C00:#FF3400>ᴏᴠᴇʀᴄʟᴏᴄᴋ</gradient> <yellow>ɪɪ"
+    lore:
+      - "<white>Mines <yellow>60%</yellow> faster"
+    break-speed: 0.6
+
+  large-tank:
+    type: tank
+    material: CAULDRON
+    name: "<gradient:#309F9F:#69A028>ʟᴀʀɢᴇ ᴛᴀɴᴋ</gradient>"
+    lore:
+      - "<white>Provides <yellow>4000</yellow> more fuel space"
+    bonus: 4000
+
+  huge-tank:
+    type: tank
+    material: BARREL
+    name: "<gradient:#E2A910:#FFE449>ʜᴜɢᴇ ᴛᴀɴᴋ</gradient>"
+    lore:
+      - "<white>Provides <yellow>10000</yellow> more fuel space"
+    bonus: 10000
+
+  stattrak:
+    type: stattrak
+    material: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ2MTIwNDk5YjMyNDYzOWNkOWExNzc5OWVhMWRmZmYzNzNlNzlhZmUxZjBkOGI1MzI4Y2Y0Nzg5NmM0Nzc1In19fQ==
+    name: "<gradient:#E29010:#86FF49>ѕᴛᴀᴛᴛʀᴀᴋ™</gradient>"
+    lore:
+      - "<gray>Counts the blocks you have mined"
+    removable: false
+
+#
+# ============================================= DRILLS
+#
+# A drill is a tool with a fuel tank, upgrade slots and a creator. When it lies in the table, the table opens
+# the refuel slot and the upgrade slots. Get one with /upgradetable give drill <id> [player] - that player becomes
+# the creator. The durability bar of a drill shows its fuel and the drill never wears out.
+#
+# <id>:
+#   material:            Material or head, see ITEMS above [a tool, weapon or armor, or a head]
+#   name:                MiniMessage name
+#   tank:                Fuel the tank holds, without upgrades
+#   slots:               Upgrade slots, 0 - 3
+#   fuel-per-block:      Fuel used for every mined block
+#   toughness:           Toughness of blocks the drill is able to break [optional, default 1]
+#   fuel-bar:            The durr or a head
+#[12:08:17 INFO]: [spark] Starting background profiler...ability bar shows the fuel [optional, default true]
+#   only-preferred-tool: The area upgrade breaks only blocks this tool is made for [optional, default true,
+#                        set false for a head - it is not a tool]
+#   sneak-disables-area: Sneaking turns the area off [optional, default true]
+#   upgrade-whitelist:   Ids of the ONLY upgrades the drill accepts [empty = all]
+#   upgrade-blacklist:   Ids of upgrades the drill never accepts [the blacklist wins over the whitelist]
+#   fuel-whitelist:      Ids of the ONLY fuels the drill accepts [empty = all]
+#   fuel-blacklist:      Ids of fuels the drill never accepts
+#   custom-model-data, model: see ITEMS above [optional]
+#
+
+drills:
+
+  iron-drill:
+    material: IRON_PICKAXE
+    name: "<gray>ɪʀᴏɴ ᴅʀɪʟʟ"
+    tank: 8000
+    slots: 3
+    fuel-per-block: 4
+    toughness: 2
+    fuel-bar: true
+    only-preferred-tool: true
+    sneak-disables-area: true
+    upgrade-whitelist: [ ]
+    upgrade-blacklist: [ ]
+    fuel-whitelist: [ ]
+    fuel-blacklist: [ ]
+
+  cobalt-drill:
+    material: LAPIS_LAZULI
+    name: "<gradient:#08345F:#1F747C>ᴄᴏʙᴀʟᴛ ᴅʀɪʟʟ</gradient>"
+    tank: 16500
+    slots: 2
+    fuel-per-block: 1
+    toughness: 4
+    fuel-bar: true
+    only-preferred-tool: true
+    sneak-disables-area: true
+    upgrade-whitelist: [ ]
+    upgrade-blacklist:
+      - overclock-1
+      - overclock-2
+    fuel-whitelist:
+      - gasoline
+    fuel-blacklist: [ ]
+

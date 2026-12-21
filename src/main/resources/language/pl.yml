@@ -1,0 +1,210 @@
+# =====================================================================
+# Polski plik języka
+# Wszystkie wiadomości obsługują tagi MiniMessage i placeholder <prefix>.
+# =====================================================================
+
+prefix: "<gold>PowerDrills <yellow>»"
+
+plugin:
+  reload: "<prefix> <gold>Plugin <green>został pomyślnie przeładowany!"
+  abort: "<prefix> <red>Plugin <dark_red><b>uległ awarii</b>"
+  # Placeholdery: <count>
+  upgrades-loaded: "<prefix> <gray>Wczytano ulepszeń: <white><count></white>."
+
+player:
+  only: "<prefix> <red>Tylko gracze mogą otworzyć stół!"
+  # Placeholdery: <player>
+  offline: "<prefix> <red>Gracz <white><player></white> jest offline!"
+
+table:
+  title: "<dark_gray>Stół Ulepszeń"
+  insert-name: "<yellow>Włóż tutaj narzędzie lub broń"
+  insert-lore:
+    - "<gray>Kilofy, siekiery, miecze, zbroje..."
+    - "<gray>Następnie wybierz ulepszenie po prawej."
+  no-upgrades-name: "<red>Brak dostępnych ulepszeń"
+  no-upgrades-lore:
+    - "<gray>Tego przedmiotu nie można tu ulepszyć."
+  empty-name: "<gray>Oczekiwanie na przedmiot..."
+  prev-page: "<yellow>« Poprzednia strona"
+  next-page: "<yellow>Następna strona »"
+  # Wiadomość na czacie, gdy do slotu trafi niewspierany przedmiot
+  invalid-item: "<prefix> <red>Tego przedmiotu nie można ulepszyć w stole!"
+  applied: "<prefix> <green>Ten blok jest teraz Stołem Ulepszeń!"
+  already: "<prefix> <red>Ten blok już jest Stołem Ulepszeń!"
+  removed: "<prefix> <gold>Ten blok nie jest już Stołem Ulepszeń."
+  not-found: "<prefix> <red>Ten blok nie jest Stołem Ulepszeń!"
+  no-target: "<prefix> <red>Najpierw spójrz na blok!"
+  slot-locked-name: "<dark_gray>Zablokowane"
+  slot-locked-lore:
+    - "<gray>Włóż wiertło do stołu, aby odblokować."
+  place-denied: "<red>Tego przedmiotu nie można postawić!"
+
+upgrade:
+  # Placeholdery: <level>
+  current: "<gray>Obecny poziom: <white><level>"
+  # Placeholdery: <level>
+  next: "<gray>Następny poziom: <green><level>"
+  # Placeholdery: <amount>, <item>
+  cost-item: "<gray>Koszt: <green><amount>x <item>"
+  # Placeholdery: <amount>, <item>
+  cost-item-missing: "<gray>Koszt: <red><amount>x <item>"
+  # Placeholdery: <amount>
+  cost-xp: "<gray>Koszt: <green><amount> poziomów XP"
+  # Placeholdery: <amount>
+  cost-xp-missing: "<gray>Koszt: <red><amount> poziomów XP"
+  click: "<yellow>Kliknij, aby ulepszyć!"
+  # Placeholdery: <amount>
+  value: "<gray>Wartość: <gold>+<amount>"
+  # Placeholdery: <amount>
+  cost-money: "<gray>Koszt: <green><amount>"
+  # Placeholdery: <amount>
+  cost-money-missing: "<gray>Koszt: <red><amount>"
+  economy-unavailable: "<red>Pieniądze są niedostępne [Vault]!"
+  max: "<green>Osiągnięto maksymalny poziom!"
+  conflict: "<red>Koliduje z istniejącym zaklęciem!"
+  no-permission: "<red>Nie masz dostępu do tego ulepszenia!"
+
+result:
+  # Placeholdery: <name>, <level>
+  success: "<prefix> <green>Ulepszono <name> <green>do poziomu <white><level></white>!"
+  not-enough-items: "<prefix> <red>Nie masz wystarczająco przedmiotów na to ulepszenie!"
+  not-enough-xp: "<prefix> <red>Nie masz wystarczająco poziomów XP na to ulepszenie!"
+  max-level: "<prefix> <red>To ulepszenie ma już maksymalny poziom!"
+  conflict: "<prefix> <red>To ulepszenie koliduje z zaklęciem na Twoim przedmiocie!"
+  no-permission: "<prefix> <red>Nie masz dostępu do tego ulepszenia!"
+  no-tool: "<prefix> <red>Najpierw włóż przedmiot do stołu!"
+  not-enough-money: "<prefix> <red>Nie masz wystarczająco pieniędzy na to ulepszenie!"
+  economy-unavailable: "<prefix> <red>To ulepszenie kosztuje pieniądze, ale ekonomia jest niedostępna!"
+
+parsing:
+  upgrade:
+    # Placeholdery: <enchantment>, <id>
+    invalid-enchantment: "<prefix> <red>Zaklęcie <white>'<enchantment>'</white> w ulepszeniu <white><id></white> nie istnieje! Pomijam ulepszenie."
+    # Placeholdery: <type>, <id>, <types>
+    invalid-type: "<prefix> <red>Typ narzędzia <white>'<type>'</white> w ulepszeniu <white><id></white> jest niepoprawny; <gray>Dostępne typy: <types>"
+    # Placeholdery: <material>, <id>
+    invalid-material: "<prefix> <red>Materiał <white>'<material>'</white> w ulepszeniu <white><id></white> nie jest poprawnym materiałem! Pomijam ulepszenie."
+    # Placeholdery: <level>, <id>
+    invalid-max-level: "<prefix> <red>Maksymalny poziom <white>'<level>'</white> w ulepszeniu <white><id></white> jest niepoprawny! <dark_gray>[1-255]"
+    # Placeholdery: <id>
+    no-types: "<prefix> <red>Ulepszenie <white><id></white> nie ma poprawnych typów w <gold>applies-to</gold>! Pomijam ulepszenie."
+    # Placeholdery: <levels>, <id>
+    invalid-levels: "<prefix> <red>Poziomy <white>'<levels>'</white> w ulepszeniu <white><id></white> są niepoprawne! <dark_gray>[np. 5, 0-9, 10+]"
+  # Placeholdery: <id>, <reason>
+  drill:
+    invalid: "<prefix> <red>Wiertło <white><id></white> pominięte: <reason>"
+  fuel:
+    invalid: "<prefix> <red>Paliwo <white><id></white> pominięte: <reason>"
+  drill-upgrade:
+    invalid: "<prefix> <red>Ulepszenie wiertła <white><id></white> pominięte: <reason>"
+  toughness:
+    # Placeholdery: <where>, <reason>
+    invalid: "<prefix> <red>Wytrzymałość <white><where></white>: <reason>"
+
+command:
+  disabled: "<prefix> <red>Ta komenda jest wyłączona, użyj bloku Stołu Ulepszeń!"
+  no-permission: "<prefix> <red>Nie masz uprawnień, aby to zrobić!"
+  # Placeholdery: <upgrades>, <tables>
+  status: "<prefix> <gray>Ulepszenia: <white><upgrades> <dark_gray>|</dark_gray> <gray>Stoły: <white><tables>"
+  # Placeholdery: <drill>, <player>
+  give-drill: "<prefix> <green>Dano <white><drill></white> graczowi <white><player></white>."
+  # Placeholdery: <amount>, <fuel>, <player>
+  give-fuel: "<prefix> <green>Dano <white><amount>x <fuel></white> graczowi <white><player></white>."
+  give-unknown: "<prefix> <red>Nie ma wiertła / paliwa o tym id!"
+  # Placeholdery: <amount>, <upgrade>, <player>
+  give-drill-upgrade: "<prefix> <green>Dano <white><amount>x <upgrade></white> graczowi <white><player></white>."
+
+vault:
+  # Placeholdery: <economy>
+  connected: "<prefix> <green>Vault połączony <dark_gray>[<white><economy></white>]"
+  missing: "<prefix> <red><b>Uwaga!</b> Brakuje <gold>Vaulta</gold>! Ulepszenia kosztujące pieniądze nie mogą zostać kupione."
+  no-economy: "<prefix> <red><b>Uwaga!</b> <gold>Vault</gold> jest zainstalowany, ale brakuje pluginu ekonomii! Ulepszenia kosztujące pieniądze nie mogą zostać kupione."
+  disabled: "<prefix> <yellow>Integracja z Vaultem jest wyłączona w config.yml! Ulepszenia kosztujące pieniądze nie mogą zostać kupione."
+
+drill:
+  no-fuel: "<red>Brak paliwa! Zatankuj wiertło przy Stole Ulepszeń."
+  # Placeholdery: <amount>, <fuel>, <tank>
+  fuel-added: "<prefix> <green>Zatankowano <white>+<amount></white> <dark_gray>[<white><fuel></white>/<white><tank></white>]"
+  fuel-rejected: "<prefix> <red>Tu można włożyć tylko paliwo akceptowane przez wiertło, i tylko gdy wiertło jest w stole!"
+  tank-full: "<prefix> <red>Zbiornik jest pełny!"
+  refuel-name: "<gold>Slot tankowania"
+  refuel-lore:
+    - "<gray>Włóż tu paliwo do wiertła,"
+    - "<gray>gdy wiertło jest w stole."
+  # Placeholdery: <size>, <mode>
+  effect-area: "<gray>Kopie <white><size></white> <dark_gray>[<mode><dark_gray>]"
+  # Placeholdery: <percent>
+  effect-speed: "<gray>Szybkość kopania: <green>+<percent>%"
+  # Placeholdery: <bonus>
+  effect-tank: "<gray>Zbiornik: <green>+<bonus>"
+  effect-stattrak: "<gray>Liczy wykopane bloki"
+  mode-once: "<green>paliwo raz"
+  mode-per-block: "<gold>paliwo na każdy blok"
+  upgrade-slot-name: "<aqua>Slot na ulepszenie"
+  upgrade-slot-lore:
+    - "<gray>Włóż tu ulepszenie wiertła."
+  upgrade-rejected: "<prefix> <red>To wiertło nie przyjmuje tego przedmiotu - pasują tu tylko ulepszenia dozwolone dla niego!"
+  upgrade-duplicate: "<prefix> <red>Wiertło ma już ulepszenie tego typu!"
+  # Placeholdery: <slots>
+  upgrade-slot-locked: "<prefix> <red>Ten slot jest zablokowany, wiertło ma tylko <white><slots></white> slot(y) na ulepszenia!"
+  upgrade-not-removable: "<prefix> <red>To ulepszenie jest stałe i nie można go wyjąć z wiertła!"
+  # Placeholdery: <name>
+  upgrade-permanent-lore: "<red>Stałe - nie można go wyjąć!"
+
+data:
+  name: "<gold>Dane przedmiotu"
+  # Placeholdery: <value>
+  value: "<gray>Wartość: <gold><value>"
+  # Placeholdery: <count>
+  upgrades: "<gray>Wykonane ulepszenia: <white><count>"
+  # Placeholdery: <fuel>, <tank>
+  fuel: "<gray>Paliwo: <gold><fuel><dark_gray>/<yellow><tank>"
+  # Placeholdery: <used>, <slots>
+  slots: "<gray>Sloty na ulepszenia: <white><used><dark_gray>/<white><slots>"
+  # Placeholdery: <blocks>
+  blocks: "<gray>Wykopane bloki: <gold><blocks>"
+  # Placeholdery: <owner>
+  owner: "<gray>Twórca: <white><owner>"
+  # Placeholdery: <toughness>
+  toughness: "<gray>Niszczona wytrzymałość: <white><toughness>"
+
+toughness:
+  # Pierwsza linia lore narzędzia. Placeholdery: <value>
+  lore: "<gray>Breakable Toughness: <white><value>"
+  # Nad paskiem skrótów. Placeholdery: <needed>, <has>
+  too-tough: "<red>Ten blok jest zbyt wytrzymały dla Twojego narzędzia! <gray>[wymaga <white><needed></white>, narzędzie niszczy <white><has></white>]"
+  # Placeholdery: <block>, <toughness>
+  added: "<prefix> <green><white><block></white> ma teraz wytrzymałość <white><toughness></white>."
+  # Placeholdery: <block>
+  removed: "<prefix> <gold>Usunięto własną wytrzymałość bloku <white><block></white>."
+  not-set: "<prefix> <red><white><block></white> nie ma własnej wytrzymałości!"
+  in-config: "<prefix> <red>Wytrzymałość bloku <white><block></white> jest ustawiona w config.yml - zmień ją tam albo dodaj blok z nową wartością."
+  invalid-block: "<prefix> <red><white><block></white> nie jest blokiem!"
+  list-empty: "<prefix> <gray>Żaden blok nie ma jeszcze własnej wytrzymałości."
+  list-title: "<dark_gray>Wytrzymałość bloków"
+  # Placeholdery: <toughness>
+  list-level: "<gray>Wytrzymałość: <white><toughness>"
+  # Placeholdery: <speed>
+  list-speed: "<gray>Szybkość kopania: <white>x<speed>"
+  list-source-config: "<dark_gray>Ustawione w config.yml"
+  list-source-command: "<dark_gray>Dodane komendą"
+  list-remove: "<yellow>Kliknij, aby usunąć"
+
+confirm:
+  title: "<dark_red>Stałe ulepszenie"
+  info-name: "<red><b>Uwaga! To jest stałe!"
+  # Placeholdery: <name>
+  info-lore:
+    - "<gray>Montujesz <name><gray>."
+    - "<red>Po zamontowaniu nigdy nie da się"
+    - "<red>go wyjąć z wiertła."
+    - ""
+    - "<gray>Czy chcesz kontynuować?"
+  yes-name: "<green><b>Potwierdź"
+  yes-lore:
+    - "<gray>Zamontuj ulepszenie na stałe."
+  no-name: "<red><b>Anuluj"
+  no-lore:
+    - "<gray>Wróć, nic się nie zmienia."
+  item-missing: "<prefix> <red>Przedmiotu ulepszenia nie ma już w Twoim ekwipunku!"
